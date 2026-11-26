@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hsabek — Modern Windows POS &amp; Restaurant Management</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #13161f;
+      --surface-2: #1a1e29;
+      --border: #262b38;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --coral: #ff5722;
+      --coral-light: #ff6b4a;
+      --green: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--coral-light), var(--coral));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 6px 20px rgba(255, 87, 34, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      color: var(--text) !important;
+      transition: border-color 0.2s;
+    }
+
+    .nav-cta:hover { border-color: var(--coral); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      background: radial-gradient(circle at 70% 20%, rgba(255, 87, 34, 0.12), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 87, 34, 0.12);
+      border: 1px solid rgba(255, 87, 34, 0.3);
+      color: var(--coral-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .download-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--coral-light), var(--coral));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 28px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(255, 87, 34, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(255, 87, 34, 0.45);
+    }
+
+    .release-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .release-meta a {
+      color: var(--coral-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Hero Preview Card */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .preview-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 14px;
+      background: #111215;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #26282f;
+      min-height: 280px;
+    }
+
+    .preview-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .preview-left .brand-badge {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .preview-left h3 { font-size: 1.25rem; margin-bottom: 4px; }
+    .preview-left small { color: var(--muted); font-size: 0.78rem; margin-bottom: 16px; }
+
+    .progress-mock {
+      width: 100%;
+      height: 6px;
+      background: #1d1f26;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 68%;
+      height: 100%;
+      background: var(--coral);
+      border-radius: 4px;
+    }
+
+    .preview-right {
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #2b1b17, #1b221a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .preview-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Features */
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover { border-color: #3b4254; }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 87, 34, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Specs */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .spec-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .spec-val { font-size: 1rem; font-weight: 700; margin-top: 4px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .features-grid, .specs-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">H</div>
+        <span>Hsabek</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#requirements">Requirements</a>
+        <a href="https://github.com/amine0014/Hsabek-Releases/releases" target="_blank" rel="noopener">All Releases</a>
+        <a class="nav-cta" id="navDownloadBtn" href="https://github.com/amine0014/Hsabek-Releases/releases/latest/download/Hsabek_Setup.exe">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span id="versionPill">WINDOWS x64 • OFFLINE-FIRST POS</span>
+        </div>
+        <h1><span>Fast, Reliable POS for Restaurants &amp; Cafes.</span></h1>
+        <p>
+          Manage tables, kitchen tickets, waiter mobile orders, stock inventory, expenses, and staff payroll — with zero monthly cloud fees and protected local SQLite storage.
+        </p>
+
+        <div class="download-box">
+          <a id="mainDownloadBtn" class="btn-primary" href="https://github.com/amine0014/Hsabek-Releases/releases/latest/download/Hsabek_Setup.exe">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="downloadBtnText">Download Hsabek for Windows</span>
+          </a>
+
+          <div class="release-meta">
+            <span id="releaseInfo">Latest Release • Windows 10 / 11 (64-bit)</span>
+            <span>•</span>
+            <a id="altDownloadLink" href="https://github.com/amine0014/Hsabek-Releases/releases/latest" target="_blank" rel="noopener">View Release Notes</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-split">
+          <div class="preview-left">
+            <div class="brand-badge">🍴</div>
+            <h3>Welcome!</h3>
+            <small>Hsabek Desktop v4.0</small>
+            <div class="progress-mock">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="preview-right">
+            <img src="./splash_hero.jpg" alt="Hsabek Restaurant Preview" onerror="this.style.display='none'" />
+            <div class="preview-caption">
+              <span>● Wi-Fi POS Ready</span>
+              <span>EN / FR / AR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">Built for Busy Hospitality Floors</h2>
+      <p class="section-sub">Everything your cashier, kitchen, and manager need in one self-contained desktop app.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Offline-First SQLite Protection</h3>
+          <p>Runs 100% locally without internet. Your database is stored outside the app folder with automatic pre-update backups.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🖨️</div>
+          <h3>Dual Cashier &amp; Kitchen Printing</h3>
+          <p>Supports 80mm &amp; 58mm thermal printers, auto-cut, cash drawer kick, and customizable receipt templates.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Waiter Wi-Fi Mobile App</h3>
+          <p>Built-in local HTTP server on Port 5050 lets waiters take table orders from phones or tablets over your local Wi-Fi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h3>Stock &amp; Ingredient Tracking</h3>
+          <p>Cards &amp; Table views, box-to-unit conversions, low-stock alerts, and weekly purchase price review warnings.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Staff Payroll &amp; Drawer Advances</h3>
+          <p>Track attendance, log cash drawer advances, and calculate net salary settlements automatically.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>EN / FR / AR + Touch Keyboard</h3>
+          <p>Multi-language installer and first-run setup wizard with built-in on-screen touch keyboard for POS monitors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements" class="section">
+    <div class="container">
+      <h2 class="section-title">System Requirements</h2>
+      <p class="section-sub">Self-contained installer — no separate .NET runtime download required.</p>
+
+      <div class="specs-grid">
+        <div class="spec-box">
+          <div class="spec-label">Operating System</div>
+          <div class="spec-val">Windows 10 / 11 (x64)</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-label">Runtime</div>
+          <div class="spec-val">.NET 8 Self-Contained</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-label">Database</div>
+          <div class="spec-val">Embedded SQLite</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-label">Default Manager PIN</div>
+          <div class="spec-val">1234 (Editable in Setup)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Hsabek Desktop POS.</span>
+      <span>Hosted via GitHub Releases • <a href="https://github.com/amine0014/Hsabek-Releases" target="_blank" rel="noopener">github.com/amine0014/Hsabek-Releases</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (async function loadLatestRelease() {
+      const repo = "amine0014/Hsabek-Releases";
+      const apiUrl = `https://api.github.com/repos/${repo}/releases/latest`;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        const version = data.tag_name || "v4.0.0";
+
+        document.getElementById("versionPill").textContent = `${version.toUpperCase()} • WINDOWS x64`;
+        document.getElementById("downloadBtnText").textContent = `Download Hsabek ${version}`;
+
+        const assets = data.assets || [];
+        const setupAsset =
+          assets.find(a => a.name.toLowerCase().startsWith("hsabek_setup") && a.name.endsWith(".exe")) ||
+          assets.find(a => a.name.toLowerCase().endsWith("-setup.exe"));
+
+        if (setupAsset) {
+          document.getElementById("mainDownloadBtn").href = setupAsset.browser_download_url;
+          document.getElementById("navDownloadBtn").href = setupAsset.browser_download_url;
+          const mb = (setupAsset.size / (1024 * 1024)).toFixed(1);
+          const date = new Date(data.published_at).toLocaleDateString();
+          document.getElementById("releaseInfo").textContent = `${setupAsset.name} • ${mb} MB • Released ${date}`;
+        }
+      } catch (e) {
+        // Fallback href already points to /releases/latest/download/Hsabek_Setup.exe
+      }
+    })();
+  </script>
+</body>
+</html>
