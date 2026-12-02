@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Hsabek Desktop POS &amp; Waiter Companion</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #13161f;
+      --surface-2: #1a1e29;
+      --border: #262b38;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --coral: #ff5722;
+      --coral-light: #ff6b4a;
+      --green: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--coral-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 18, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--coral-light), var(--coral));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 6px 20px rgba(255, 87, 34, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .nav-cta {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      color: var(--text) !important;
+      transition: border-color 0.2s;
+    }
+
+    .nav-cta:hover { border-color: var(--coral); }
+
+    header.policy-hero {
+      padding: 56px 0 36px;
+      background: radial-gradient(circle at 75% 15%, rgba(255, 87, 34, 0.12), transparent 50%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding: 40px 0 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .card ul {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .highlight {
+      border-color: rgba(255, 87, 34, 0.35);
+      background: linear-gradient(180deg, rgba(255, 87, 34, 0.06), var(--surface));
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.85rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-badge">H</div>
+        <span>Hsabek</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#features">Features</a>
+        <a href="https://github.com/amine0014/Hsabek-Releases/releases" target="_blank" rel="noopener">All Releases</a>
+        <a class="nav-cta" href="https://github.com/amine0014/Hsabek-Releases/releases/latest/download/Hsabek_Setup.exe">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="policy-hero">
+    <div class="container">
+      <div class="pill">Offline-First • Zero Cloud Tracking</div>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective Date: December 2, 2026 • Applies to <strong>Hsabek Desktop POS</strong> &amp; <strong>Hsabek Waiter Companion</strong></p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="card highlight">
+        <h2>1. Summary</h2>
+        <p>
+          Hsabek is an <strong>offline-first restaurant Point-of-Sale (POS)</strong> application designed to keep all of your business and staff records under your exclusive control. We do <strong>not</strong> collect, sell, rent, track, or upload your sales, menu, inventory, financial figures, or customer/staff records to any external server.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>All operational data is stored locally in an embedded SQLite database and configuration files on your computer (<code>%LocalApplicationData%\Hsabek\</code>):</p>
+        <ul>
+          <li><strong>Sales &amp; Orders:</strong> Order tickets, line items, discounts, table assignments, and payment method breakdowns (Cash / Card).</li>
+          <li><strong>Menu, Stock &amp; Recipes:</strong> Product catalog, ingredients, Fiche Technique recipes, stock levels, and inventory movements.</li>
+          <li><strong>Staff &amp; Operations:</strong> Staff names, roles, local POS PIN codes, attendance logs, advances, payroll records, and optional staff/product photos selected by you.</li>
+          <li><strong>Financials &amp; Logs:</strong> Expenses, work shift reconciliations, automated local backups, and local diagnostic error logs.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Waiter Companion App &amp; Local Wi-Fi Network</h2>
+        <p>
+          When enabled, Hsabek Desktop runs a local HTTP server on your restaurant's private Wi-Fi network (default port <code>5750</code>) so paired waiter devices can send orders directly to your cashier PC and kitchen printer.
+        </p>
+        <ul>
+          <li>All communication stays strictly within your local area network (LAN).</li>
+          <li>No orders, tables, or customer details pass through external cloud servers.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. Device Permissions (Waiter Mobile App)</h2>
+        <ul>
+          <li><strong>Camera (QR Code Scanning):</strong> Used strictly when you tap to scan the pairing QR code displayed by Hsabek Desktop in order to connect to your local Wi-Fi server URL. No photos or video are stored or transmitted externally.</li>
+          <li><strong>Local Network / Wi-Fi:</strong> Used solely to communicate with your Hsabek Desktop terminal on the same Wi-Fi network.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Automatic Update Checks (GitHub Releases)</h2>
+        <p>
+          Hsabek Desktop can optionally check for newer software releases via the public repository <code>github.com/amine0014/Hsabek-Releases</code> (using Velopack). During an update check, standard HTTPS request metadata (such as your public IP address and app version) is processed by GitHub in accordance with <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a>. No business, sales, or personal database data is included in update requests, and you can disable startup update checks anytime in Settings.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>6. Analytics, Ads &amp; Third-Party Sharing</h2>
+        <p>
+          Hsabek contains <strong>no third-party analytics SDKs, no telemetry trackers, and no advertisements</strong>. Because we do not collect or hold your operational data, we never share or sell any user or customer information to third parties.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>7. Backups, Retention &amp; Deletion</h2>
+        <p>
+          You have full ownership of your data at all times:
+        </p>
+        <ul>
+          <li>Local database backups are saved only in your computer's local backup folder.</li>
+          <li>You can clear order/activity history or perform a full <strong>Factory Reset</strong> at any time from <strong>Settings → System Maintenance</strong>, or uninstall the app and delete <code>%LocalApplicationData%\Hsabek</code>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>8. Contact &amp; Updates to This Policy</h2>
+        <p>
+          If you have any questions about this Privacy Policy or Hsabek's data handling practices, please open an issue or contact us through <a href="https://github.com/amine0014/Hsabek-Releases" target="_blank" rel="noopener">github.com/amine0014/Hsabek-Releases</a>. Updates to this policy will be posted on this page with an updated effective date.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Hsabek Desktop POS.</span>
+      <span>
+        <a href="./index.html">Home</a> •
+        <a href="./privacy.html">Privacy Policy</a> •
+        <a href="https://github.com/amine0014/Hsabek-Releases" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
